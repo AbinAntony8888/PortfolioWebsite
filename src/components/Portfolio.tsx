@@ -5,6 +5,7 @@ import Cv from "./Cv";
 import About from "./About";
 import Skills from "./Skills";
 import SocialLinks from "./SocialLinks";
+import Contact from "./Contact";
 import Reveal from "./Reveal";
 
 const Portfolio = () => {
@@ -63,6 +64,9 @@ const Portfolio = () => {
             <Experience />
           </Reveal>
           <Reveal delay={200}>
+            <Contact />
+          </Reveal>
+          <Reveal delay={250}>
             <Cv />
           </Reveal>
         </main>
