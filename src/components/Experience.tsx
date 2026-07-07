@@ -1,160 +1,90 @@
 import { Github } from "lucide-react";
 import { Button } from "./ui/button";
+import SectionHeading from "./SectionHeading";
+import { getTechColor } from "@/lib/techColors";
+
+const projects = [
+  {
+    title: "A Simple Task Management App",
+    description:
+      "A full-stack to-do app built with React, Node.js, and Next.js. It supports task management features and demonstrates CRUD operations.",
+    tags: ["React", "Node.js", "Next.js"],
+    href: "https://github.com/AbinAntony8888/to-do-app",
+    accent: "hover:border-sky-500/40",
+    iconColor: "text-sky-400",
+  },
+  {
+    title: "Real-Time Chat Interface",
+    description:
+      "A responsive and interactive chat application frontend built with Next.js. This project demonstrates a modern UI/UX design, seamless real-time messaging features, and integration with WebSocket and RESTful APIs for smooth user interactions.",
+    tags: ["Next.js", "Tailwind CSS", "WebSocket"],
+    href: "https://github.com/AbinAntony8888/nextjs-chat-app",
+    accent: "hover:border-purple-500/40",
+    iconColor: "text-purple-400",
+  },
+  {
+    title: "Real-Time Messaging System",
+    description:
+      "A backend project for a real-time chat application using Node.js and WebSocket. It showcases robust API integration and database handling.",
+    tags: ["Node.js", "WebSocket", "MongoDB"],
+    href: "https://github.com/AbinAntony8888/chatappBackendnode",
+    accent: "hover:border-pink-500/40",
+    iconColor: "text-pink-400",
+  },
+  {
+    title: "Personal Developer Portfolio",
+    description:
+      "A sleek and responsive portfolio website showcasing my skills, projects, and professional experience. Built with Next.js and styled with Tailwind CSS, it highlights dynamic animations, modern design patterns, and mobile-first responsiveness.",
+    tags: ["Next.js", "Tailwind CSS", "React"],
+    href: "https://github.com/AbinAntony8888/PortfolioWebsite",
+    accent: "hover:border-teal-500/40",
+    iconColor: "text-teal-400",
+  },
+];
 
 export default function Experience() {
   return (
-    <div>
-      <section>
-        <h2 className="text-3xl font-bold mb-8 flex items-center gap-2 border-b border-gray-600 pb-2">
-          Experience
-        </h2>
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Project 1 */}
-          <div className="group relative bg-white/5 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-blue-500/20 transition-transform duration-300 transform hover:scale-105">
-            <div className="p-6">
-              <h4 className="flex justify-start underline underline-offset-4 mb-4 text-lg font-bold text-blue-400">
-                A Simple Task Management App
-              </h4>
-              <p className="text-gray-400 leading-relaxed mb-4">
-                A full-stack to-do app built with React, Node.js, and Next.js.
-                It supports task management features and demonstrates CRUD
-                operations.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  React
-                </span>
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  Node.js
-                </span>
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  Next.js
-                </span>
-              </div>
-              <Button className="bg-gray-800 hover:bg-gray-700 mt-4">
-                <Github size={16} className="text-blue-500" />
-                <a
-                  href="https://github.com/AbinAntony8888/to-do-app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View on GitHub
-                </a>
-              </Button>
+    <section className="mb-24">
+      <SectionHeading index="03" title="Experience" accent="text-pink-400" />
+      <div className="grid gap-6 lg:grid-cols-2">
+        {projects.map((project) => (
+          <div
+            key={project.title}
+            className={`group rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${project.accent}`}
+          >
+            <h4 className={`mb-3 text-lg font-semibold ${project.iconColor}`}>
+              {project.title}
+            </h4>
+            <p className="mb-4 leading-relaxed text-gray-400">
+              {project.description}
+            </p>
+            <div className="mb-4 flex flex-wrap gap-2">
+              {project.tags.map((tag) => {
+                const c = getTechColor(tag);
+                return (
+                  <span
+                    key={tag}
+                    className={`rounded-full border bg-white/[0.03] px-3 py-1 text-xs font-medium ${c.border} ${c.text}`}
+                  >
+                    {tag}
+                  </span>
+                );
+              })}
             </div>
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              className="border-white/15 bg-transparent transition-colors hover:bg-white/10"
+            >
+              <a href={project.href} target="_blank" rel="noopener noreferrer">
+                <Github size={16} className={project.iconColor} />
+                View on GitHub
+              </a>
+            </Button>
           </div>
-
-          {/* Project 2 */}
-          <div className="group relative bg-white/5 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-blue-500/20 transition-transform duration-300 transform hover:scale-105">
-            <div className="p-6">
-              <h4 className="flex  justify-start underline underline-offset-4 mb-4 text-lg font-bold text-blue-400">
-                Real-Time Chat Interface
-              </h4>
-              <p className="text-gray-400 leading-relaxed mb-4">
-                A responsive and interactive chat application frontend built
-                with Next.js. This project demonstrates a modern UI/UX design,
-                seamless real-time messaging features, and integration with
-                WebSocket and RESTful APIs for smooth user interactions.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  Next.js
-                </span>
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  Tailwind CSS
-                </span>
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  WebSocket
-                </span>
-              </div>
-
-              <Button className="bg-gray-800 hover:bg-gray-700 mt-4">
-                <Github size={16} className="text-blue-500" />
-                <a
-                  href="https://github.com/AbinAntony8888/nextjs-chat-app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View on GitHub
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          {/* Project 3 */}
-          <div className="group relative bg-white/5 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-blue-500/20 transition-transform duration-300 transform hover:scale-105">
-            <div className="p-6">
-              <h4 className="flex  justify-start underline underline-offset-4 mb-4 text-lg font-bold text-blue-400">
-                Real-Time Messaging System
-              </h4>
-              <p className="text-gray-400 leading-relaxed mb-4">
-                A backend project for a real-time chat application using Node.js
-                and WebSocket. It showcases robust API integration and database
-                handling.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  Node.js
-                </span>
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  WebSocket
-                </span>
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  MongoDB
-                </span>
-              </div>
-
-              <Button className="bg-gray-800 hover:bg-gray-700 mt-4">
-                <Github size={16} className="text-blue-500" />
-                <a
-                  href="https://github.com/AbinAntony8888/chatappBackendnode"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View on GitHub
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          {/* Project 4 */}
-          <div className="group relative bg-white/5 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-blue-500/20 transition-transform duration-300 transform hover:scale-105">
-            <div className="p-6">
-              <h4 className="flex  justify-start underline underline-offset-4 mb-4 text-lg font-bold text-blue-400">
-                Personal Developer Portfolio
-              </h4>
-              <p className="text-gray-400 leading-relaxed mb-4">
-                A sleek and responsive portfolio website showcasing my skills,
-                projects, and professional experience. Built with Next.js and
-                styled with Tailwind CSS, it highlights dynamic animations,
-                modern design patterns, and mobile-first responsiveness.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  Next.js
-                </span>
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  Tailwind CSS
-                </span>
-                <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
-                  React
-                </span>
-              </div>
-
-              <Button className="bg-gray-800 hover:bg-gray-700 mt-4">
-                <Github size={16} className="text-blue-500" />
-                <a
-                  href="https://github.com/AbinAntony8888/PortfolioWebsite"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View on GitHub
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+        ))}
+      </div>
+    </section>
   );
 }

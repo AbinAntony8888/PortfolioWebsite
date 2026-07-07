@@ -1,32 +1,34 @@
-import { Button } from "./ui/button";
+import SectionHeading from "./SectionHeading";
+import { getTechColor } from "@/lib/techColors";
+
+const skills = [
+  "Next.js",
+  "React",
+  "Tailwind CSS",
+  "Node.js",
+  "TypeScript",
+  "HTML",
+  "CSS",
+  "GitHub",
+];
 
 export default function Skills() {
   return (
-    <div>
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold mb-8 flex items-center gap-2 border-b border-gray-600 pb-2">
-          Skills
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            "Next.js",
-            "React",
-            "Tailwind CSS",
-            "Node.js",
-            "TypeScript",
-            "HTML",
-            "CSS",
-            "GitHub",
-          ].map((skill) => (
-            <Button
+    <section className="mb-24">
+      <SectionHeading index="01" title="Skills" accent="text-sky-400" />
+      <div className="flex flex-wrap gap-3">
+        {skills.map((skill) => {
+          const c = getTechColor(skill);
+          return (
+            <span
               key={skill}
-              className="bg-gray-800 hover:bg-gray-700 text-white"
+              className={`rounded-full border bg-white/[0.03] px-4 py-2 text-sm font-medium shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md ${c.border} ${c.text} ${c.hoverBg}`}
             >
               {skill}
-            </Button>
-          ))}
-        </div>
-      </section>
-    </div>
+            </span>
+          );
+        })}
+      </div>
+    </section>
   );
 }
