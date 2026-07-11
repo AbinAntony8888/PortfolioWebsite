@@ -14,7 +14,7 @@ const skills = [
 
 export default function Skills() {
   return (
-    <section className="mb-24">
+    <section id="skills" className="mb-24 scroll-mt-24">
       <SectionHeading index="01" title="Skills" accent="text-sky-400" />
       <div className="flex flex-wrap gap-3">
         {skills.map((skill) => {

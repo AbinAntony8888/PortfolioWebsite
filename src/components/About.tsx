@@ -1,11 +1,16 @@
 import SectionHeading from "./SectionHeading";
+import { glassCard } from "@/lib/ui";
 
 export default function About() {
   return (
-    <section className="mb-24">
+    <section id="about" className="mb-24 scroll-mt-24">
       <SectionHeading index="02" title="About Me" accent="text-purple-400" />
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-purple-500/20 bg-white/[0.03] p-6 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-purple-500/10">
+        <div
+          className={glassCard(
+            "border-purple-500/20 hover:border-purple-500/40 hover:shadow-purple-500/10"
+          )}
+        >
           <h3 className="mb-3 text-lg font-medium text-purple-400">
             Background
           </h3>
@@ -15,7 +20,11 @@ export default function About() {
             dynamic, responsive, and user-friendly applications.
           </p>
         </div>
-        <div className="rounded-2xl border border-pink-500/20 bg-white/[0.03] p-6 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-pink-500/40 hover:shadow-pink-500/10">
+        <div
+          className={glassCard(
+            "border-pink-500/20 hover:border-pink-500/40 hover:shadow-pink-500/10"
+          )}
+        >
           <h3 className="mb-3 text-lg font-medium text-pink-400">
             Expertise
           </h3>

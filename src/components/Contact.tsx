@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Send, Loader2, CheckCircle2, XCircle } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { Button } from "./ui/button";
+import { glassCard } from "@/lib/ui";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -43,9 +44,9 @@ export default function Contact() {
   }
 
   return (
-    <section className="mb-24">
+    <section id="contact" className="mb-24 scroll-mt-24">
       <SectionHeading index="04" title="Get In Touch" accent="text-sky-400" />
-      <div className="rounded-2xl border border-sky-500/20 bg-white/[0.03] p-6 shadow-lg backdrop-blur-sm md:p-8">
+      <div className={glassCard("border-sky-500/20 md:p-8")}>
         <p className="mb-6 leading-relaxed text-gray-400">
           Have a project in mind or just want to say hello? Fill out the form
           below and I&apos;ll get back to you as soon as possible.

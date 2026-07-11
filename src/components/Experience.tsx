@@ -2,6 +2,7 @@ import { Github } from "lucide-react";
 import { Button } from "./ui/button";
 import SectionHeading from "./SectionHeading";
 import { getTechColor } from "@/lib/techColors";
+import { glassCard } from "@/lib/ui";
 
 const projects = [
   {
@@ -44,13 +45,13 @@ const projects = [
 
 export default function Experience() {
   return (
-    <section className="mb-24">
+    <section id="experience" className="mb-24 scroll-mt-24">
       <SectionHeading index="03" title="Experience" accent="text-pink-400" />
       <div className="grid gap-6 lg:grid-cols-2">
         {projects.map((project) => (
           <div
             key={project.title}
-            className={`group rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${project.accent}`}
+            className={glassCard(`group ${project.accent}`)}
           >
             <h4 className={`mb-3 text-lg font-semibold ${project.iconColor}`}>
               {project.title}
