@@ -36,7 +36,7 @@ export default function Loader({ children }: { children: ReactNode }) {
     <>
       {!hidden && (
         <div
-          className={`fixed inset-0 z-50 flex items-center justify-center bg-gray-950 transition-opacity duration-500 ease-out ${
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-white transition-opacity duration-500 ease-out dark:bg-gray-950 ${
             done ? "pointer-events-none opacity-0" : "opacity-100"
           }`}
         >

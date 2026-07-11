@@ -24,20 +24,25 @@ const sections = [
 const Portfolio = () => {
   return (
     <Loader>
-      <div
-        id="top"
-        className="relative min-h-screen overflow-hidden bg-gray-950 text-white"
-      >
+      <div id="top" className="relative min-h-screen overflow-hidden">
         {/* Ambient gradient glow */}
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-sky-600/20 blur-[120px]" />
-          <div className="absolute -top-40 right-0 h-[480px] w-[480px] rounded-full bg-purple-600/20 blur-[130px]" />
-          <div className="absolute bottom-0 left-1/3 h-[420px] w-[420px] rounded-full bg-pink-600/15 blur-[120px]" />
+          <div className="absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-sky-500/20 blur-[120px] dark:bg-sky-600/20" />
+          <div className="absolute -top-40 right-0 h-[480px] w-[480px] rounded-full bg-purple-500/20 blur-[130px] dark:bg-purple-600/20" />
+          <div className="absolute bottom-0 left-1/3 h-[420px] w-[420px] rounded-full bg-pink-500/15 blur-[120px] dark:bg-pink-600/15" />
         </div>
 
         {/* Dot grid texture */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-20"
+          className="pointer-events-none absolute inset-0 opacity-20 dark:hidden"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 2px)",
+            backgroundSize: "32px 32px",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 hidden opacity-20 dark:block"
           style={{
             backgroundImage:
               "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 2px)",
@@ -65,7 +70,7 @@ const Portfolio = () => {
               <h1 className="mb-3 bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400 bg-clip-text text-4xl font-semibold tracking-tight text-transparent md:text-5xl">
                 Abin Antony
               </h1>
-              <p className="mb-9 text-lg text-gray-400 md:text-xl">
+              <p className="mb-9 text-lg text-gray-600 dark:text-gray-400 md:text-xl">
                 Full Stack Developer
               </p>
               <div className="mb-9 flex flex-wrap items-center justify-center gap-3">
@@ -78,7 +83,7 @@ const Portfolio = () => {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-white/15 bg-transparent text-gray-200 transition-colors hover:bg-white/10"
+                  className="border-black/15 bg-transparent text-gray-700 transition-colors hover:bg-black/5 dark:border-white/15 dark:text-gray-200 dark:hover:bg-white/10"
                 >
                   <a href="#contact">Get in Touch</a>
                 </Button>

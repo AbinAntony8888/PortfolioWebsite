@@ -22,7 +22,7 @@ export default function Skills() {
           return (
             <span
               key={skill}
-              className={`rounded-full border bg-white/[0.03] px-4 py-2 text-sm font-medium shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md ${c.border} ${c.text} ${c.hoverBg}`}
+              className={`rounded-full border bg-black/[0.02] px-4 py-2 text-sm font-medium shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md dark:bg-white/[0.03] ${c.border} ${c.text} ${c.hoverBg}`}
             >
               {skill}
             </span>

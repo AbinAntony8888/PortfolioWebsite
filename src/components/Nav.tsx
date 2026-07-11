@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "#skills", label: "Skills" },
@@ -42,7 +43,7 @@ export default function Nav() {
     <nav
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-gray-950/70 backdrop-blur-md"
+          ? "border-b border-black/10 bg-white/70 backdrop-blur-md dark:border-white/10 dark:bg-gray-950/70"
           : "bg-transparent"
       }`}
     >
@@ -53,18 +54,23 @@ export default function Nav() {
         >
           Abin Antony
         </a>
-        <div className="hidden items-center gap-6 sm:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-white ${
-                active === link.href.slice(1) ? "text-white" : "text-gray-400"
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="flex items-center gap-6">
+          <div className="hidden items-center gap-6 sm:flex">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`text-sm font-medium transition-colors hover:text-gray-900 dark:hover:text-white ${
+                  active === link.href.slice(1)
+                    ? "text-gray-900 dark:text-white"
+                    : "text-gray-500 dark:text-gray-400"
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+          <ThemeToggle />
         </div>
       </div>
     </nav>

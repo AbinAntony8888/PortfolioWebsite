@@ -88,7 +88,7 @@ export default function SocialLinks() {
             variant="outline"
             size="sm"
             asChild
-            className={`gap-2 bg-transparent text-gray-300 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-white hover:shadow-md ${link.accent}`}
+            className={`gap-2 bg-transparent text-gray-700 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-gray-900 hover:shadow-md dark:text-gray-300 dark:hover:text-white ${link.accent}`}
           >
             <a
               href={link.href}

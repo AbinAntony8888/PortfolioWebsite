@@ -14,7 +14,7 @@ export default function About() {
           <h3 className="mb-3 text-lg font-medium text-purple-400">
             Background
           </h3>
-          <p className="leading-relaxed text-gray-400">
+          <p className="leading-relaxed text-gray-600 dark:text-gray-400">
             Hi, I&apos;m Abin Antony, a passionate full-stack developer with
             expertise in modern web technologies. I specialize in building
             dynamic, responsive, and user-friendly applications.
@@ -28,7 +28,7 @@ export default function About() {
           <h3 className="mb-3 text-lg font-medium text-pink-400">
             Expertise
           </h3>
-          <p className="leading-relaxed text-gray-400">
+          <p className="leading-relaxed text-gray-600 dark:text-gray-400">
             With a strong foundation in both front-end and back-end
             technologies, I thrive on creating seamless digital experiences
             that make a difference.

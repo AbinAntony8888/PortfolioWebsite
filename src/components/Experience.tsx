@@ -56,7 +56,7 @@ export default function Experience() {
             <h4 className={`mb-3 text-lg font-semibold ${project.iconColor}`}>
               {project.title}
             </h4>
-            <p className="mb-4 leading-relaxed text-gray-400">
+            <p className="mb-4 leading-relaxed text-gray-600 dark:text-gray-400">
               {project.description}
             </p>
             <div className="mb-4 flex flex-wrap gap-2">
@@ -65,7 +65,7 @@ export default function Experience() {
                 return (
                   <span
                     key={tag}
-                    className={`rounded-full border bg-white/[0.03] px-3 py-1 text-xs font-medium ${c.border} ${c.text}`}
+                    className={`rounded-full border bg-black/[0.02] px-3 py-1 text-xs font-medium dark:bg-white/[0.03] ${c.border} ${c.text}`}
                   >
                     {tag}
                   </span>
@@ -76,7 +76,7 @@ export default function Experience() {
               variant="outline"
               size="sm"
               asChild
-              className="border-white/15 bg-transparent transition-colors hover:bg-white/10"
+              className="border-black/15 bg-transparent transition-colors hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
             >
               <a href={project.href} target="_blank" rel="noopener noreferrer">
                 <Github size={16} className={project.iconColor} />

@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 
 export default function Cv() {
   return (
-    <section className="flex justify-center border-t border-white/10 pt-12">
+    <section className="flex justify-center border-t border-black/10 pt-12 dark:border-white/10">
       <Button
         asChild
         size="lg"
