@@ -66,18 +66,27 @@ export default function Projects() {
   return (
     <section id="projects" className="mb-24 scroll-mt-24">
       <SectionHeading index="03" title="Featured Projects" />
-      <div className="grid gap-6 lg:grid-cols-2">
-        {projects.map((project) => {
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((project, index) => {
           const Icon = project.icon;
+          const featured = index === 0;
           return (
             <div
               key={project.title}
-              className={glassCard(`group overflow-hidden p-0 ${project.accent}`)}
+              className={glassCard(
+                `group overflow-hidden p-0 ${featured ? "md:col-span-2" : ""} ${project.accent}`
+              )}
             >
               <div
-                className={`flex h-32 items-center justify-center bg-gradient-to-br from-black/[0.03] to-transparent transition-transform duration-500 group-hover:scale-105 dark:from-white/[0.04]`}
+                className={`flex items-center justify-center bg-gradient-to-br from-black/[0.03] to-transparent transition-transform duration-500 group-hover:scale-105 dark:from-white/[0.04] ${
+                  featured ? "h-44" : "h-32"
+                }`}
               >
-                <Icon size={40} className={project.iconColor} strokeWidth={1.5} />
+                <Icon
+                  size={featured ? 56 : 40}
+                  className={project.iconColor}
+                  strokeWidth={1.5}
+                />
               </div>
               <div className="p-6">
                 <h4 className={`mb-3 text-lg font-semibold ${project.iconColor}`}>

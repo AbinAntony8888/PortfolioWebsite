@@ -12,7 +12,7 @@ const links = [
 export default function Footer() {
   return (
     <footer className="border-t border-black/10 dark:border-white/10">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-6 py-10 md:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-10 md:px-8">
         <a
           href="#top"
           className="font-heading bg-gradient-to-r from-brand via-brand-secondary to-brand bg-clip-text text-lg font-semibold tracking-tight text-transparent"

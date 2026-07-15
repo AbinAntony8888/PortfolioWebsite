@@ -13,6 +13,9 @@ import Navbar from "./Navbar";
 import ScrollProgress from "./ScrollProgress";
 import Footer from "./Footer";
 import Hero from "./Hero";
+import CustomCursor from "./CustomCursor";
+import CommandPalette from "./CommandPalette";
+import SectionRail from "./SectionRail";
 
 const sections = [
   { key: "skills", Component: Skills, delay: 0 },
@@ -34,6 +37,12 @@ const Portfolio = () => {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="relative min-h-screen overflow-hidden"
       >
+        <CustomCursor />
+        <CommandPalette />
+        <SectionRail />
+
+        <div className="grain" />
+
         {/* Ambient gradient glow */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-brand/20 blur-[120px]" />
@@ -66,7 +75,7 @@ const Portfolio = () => {
           <Hero />
 
           {/* Main Content */}
-          <main className="mx-auto max-w-5xl px-6 pb-28 md:px-8">
+          <main className="mx-auto max-w-6xl px-6 pb-28 md:px-8">
             {sections.map(({ key, Component, delay }) => (
               <Reveal key={key} delay={delay}>
                 <Component />

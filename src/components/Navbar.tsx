@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Command, Download, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { Button } from "./ui/button";
 import RippleButton from "./RippleButton";
+import { useActiveSection } from "@/hooks/useActiveSection";
+import { OPEN_COMMAND_PALETTE_EVENT } from "./CommandPalette";
 
 const links = [
   { href: "#top", label: "Home" },
@@ -16,35 +18,20 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
+const sectionIds = links
+  .filter((link) => link.href !== "#top")
+  .map((link) => link.href.slice(1));
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const active = useActiveSection(sectionIds);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = links
-      .filter((link) => link.href !== "#top")
-      .map((link) => document.getElementById(link.href.slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-40% 0px -50% 0px" }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -60,7 +47,7 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 md:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
         <a
           href="#top"
           className="font-heading bg-gradient-to-r from-brand via-brand-secondary to-brand bg-clip-text text-sm font-semibold tracking-tight text-transparent"
@@ -95,10 +82,29 @@ export default function Navbar() {
               </a>
             </Button>
           </RippleButton>
+          <button
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent(OPEN_COMMAND_PALETTE_EVENT))
+            }
+            aria-label="Open command palette"
+            className="flex items-center gap-1 rounded-full border border-black/10 px-2.5 py-1.5 text-xs text-gray-500 transition-colors hover:bg-black/5 dark:border-white/10 dark:text-gray-400 dark:hover:bg-white/10"
+          >
+            <Command size={12} />
+            K
+          </button>
           <ThemeToggle />
         </div>
 
         <div className="flex items-center gap-3 sm:hidden">
+          <button
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent(OPEN_COMMAND_PALETTE_EVENT))
+            }
+            aria-label="Open command palette"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-gray-600 dark:border-white/10 dark:text-gray-300"
+          >
+            <Command size={16} />
+          </button>
           <ThemeToggle />
           <button
             aria-label={menuOpen ? "Close menu" : "Open menu"}

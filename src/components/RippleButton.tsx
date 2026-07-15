@@ -2,6 +2,7 @@
 
 import { useState, type PointerEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useMagnetic } from "@/hooks/useMagnetic";
 
 type RippleSpot = { id: number; x: number; y: number; size: number };
 
@@ -13,6 +14,7 @@ export default function RippleButton({
   className?: string;
 }) {
   const [ripples, setRipples] = useState<RippleSpot[]>([]);
+  const { x, y, onPointerMove, onPointerLeave } = useMagnetic();
 
   function onPointerDown(e: PointerEvent<HTMLSpanElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -33,8 +35,11 @@ export default function RippleButton({
   }
 
   return (
-    <span
+    <motion.span
       onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      style={{ x, y }}
       className={`relative inline-flex overflow-hidden rounded-md ${className}`}
     >
       {children}
@@ -56,6 +61,6 @@ export default function RippleButton({
           />
         ))}
       </AnimatePresence>
-    </span>
+    </motion.span>
   );
 }
