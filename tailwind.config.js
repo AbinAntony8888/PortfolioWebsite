@@ -20,16 +20,25 @@ module.exports = {
   theme: {
   	extend: {
   		fontFamily: {
-  			sans: ['var(--font-inter)', 'system-ui', 'sans-serif']
+  			sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+  			heading: ['var(--font-space-grotesk)', 'var(--font-inter)', 'system-ui', 'sans-serif']
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
+  		boxShadow: {
+  			glow: '0 0 40px -8px hsl(var(--primary) / 0.45)',
+  			'glow-lg': '0 0 60px -12px hsl(var(--primary) / 0.55)'
+  		},
   		colors: {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
+  			brand: {
+  				DEFAULT: '#00E5FF',
+  				secondary: '#6EE7F9'
+  			},
   			card: {
   				DEFAULT: 'hsl(var(--card))',
   				foreground: 'hsl(var(--card-foreground))'

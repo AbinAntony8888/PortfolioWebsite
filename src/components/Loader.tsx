@@ -41,9 +41,9 @@ export default function Loader({ children }: { children: ReactNode }) {
           }`}
         >
           <div className="relative flex h-20 w-20 items-center justify-center">
-            <span className="absolute inset-0 animate-ping rounded-full border border-sky-500/40" />
-            <span className="absolute inset-2 rounded-full border border-purple-500/30" />
-            <span className="bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400 bg-clip-text text-xl font-semibold tracking-tight text-transparent">
+            <span className="absolute inset-0 animate-ping rounded-full border border-brand/40" />
+            <span className="absolute inset-2 rounded-full border border-brand-secondary/40" />
+            <span className="font-heading bg-gradient-to-r from-brand via-brand-secondary to-brand bg-clip-text text-xl font-semibold tracking-tight text-transparent">
               AA
             </span>
           </div>
